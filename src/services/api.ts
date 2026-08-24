@@ -1,7 +1,8 @@
 import { ITask } from "@/types/task";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-// Helper to attach JWT token from localStorage to headers
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL 
+  ? `${process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, "")}/api`
+  : "http://localhost:5000/api";// Helper to attach JWT token from localStorage to headers
 function getAuthHeaders(): Record<string, string> {
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
   return {
